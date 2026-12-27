@@ -1,0 +1,10 @@
+- name: Find Xcode Project and Build
+  run: |
+    PROJECT_PATH=$(find . -name "*.xcodeproj" -maxdepth 3 | head -n 1)
+    echo "Found project at: $PROJECT_PATH"
+    xcodebuild -project "$PROJECT_PATH" \
+      -scheme "YourSchemeName" \
+      -configuration Release \
+      -sdk iphoneos \
+      -archivePath build/App.xcarchive \
+      archive CODE_SIGNING_ALLOWED=NO
